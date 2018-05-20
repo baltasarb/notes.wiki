@@ -1,5 +1,6 @@
 POST http://localhost:8080/signup
-content-type: application/json
+Content-Type: application/json
+Accept: application/json
 
 {
     "identifier": "sample",

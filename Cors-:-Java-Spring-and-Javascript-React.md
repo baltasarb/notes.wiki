@@ -1,3 +1,5 @@
+https://spring.io/blog/2015/06/08/cors-support-in-spring-framework
+
 ```java
 @Configuration
 public class MyConfiguration {

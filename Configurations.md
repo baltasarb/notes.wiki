@@ -1,3 +1,8 @@
+# Configurations
+
+* [Cors : Java Spring and Javascript React](#cors-:-java-spring-and-javascript-react)
+
+## Cors : Java Spring and Javascript React
 https://spring.io/blog/2015/06/08/cors-support-in-spring-framework
 
 ```java

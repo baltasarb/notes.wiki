@@ -13,15 +13,13 @@ Select text and press Ctrl + Alt + R to execute a request.
 
 ### Post
 ```json
-POST http://localhost:8080/signup
+POST http://host/path
 Content-Type: application/json
 Accept: application/json
 
 {
-    "identifier": "sample",
-    "givenName": "Brito",
-    "familyName": "Baltasar",
-    "password":"123"
+    "field1": "id",
+    "field2": "gn"
 }
 ```
 

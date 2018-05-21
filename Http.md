@@ -4,13 +4,22 @@
 
 ## Visual Studio Code Rest Client
 
-* Get
+* [Get](#get)
 * [Post](#post)
 * Delete
 * Put
 
-Select text and press Ctrl + Alt + R to execute a request.
-
+The file should be saved with the http extension: fileName.http.  
+Select text and press Ctrl + Alt + R or press the send request button to execute a request.  
+  
+### Get  
+Get request with basic authentication  
+```json
+GET http://localhost:8080/user
+Content-Type: aplication/json
+Accept: application/json
+Authorization: Basic YmFsdGFzYXJiOjEyMw==
+```
 ### Post
 
 Post Json

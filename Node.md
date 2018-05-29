@@ -63,4 +63,11 @@ Or the following which produces the same effect:
 ```
 #### Expected linebreaks to be 'lf' but found 'crlf'  
 
-
+If the following rule is present and the current os is windows:
+```
+eslint linebreak-style: ["error", "unix"]
+```
+Change to:
+```
+eslint linebreak-style: ["error", "windows"]
+```

@@ -1,6 +1,7 @@
 # Node
 
 * [Express](#express)
+* [Eslint](#eslint)
 
 ## Express
 
@@ -23,5 +24,20 @@ express --view=selectedViewEngine appName
 To finish, change the directory to appName and run:
 ```
 npm install
+```  
+
+## Eslint
+
+Install esling locally with google configuration:
 ```
+npm install --save-dev eslint eslint-config-google
+```  
+
+### Issues
+
+unexpected console statement no-console  
+file is commonjs module it may be converted to es6  
+The keyword 'const' is reserved  
+expected linebreaks to be 'lf' but found 'crlf'  
+
 

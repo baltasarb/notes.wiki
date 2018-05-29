@@ -39,9 +39,28 @@ eslint --init
 
 ### Issues
 
-unexpected console statement no-console  
-file is commonjs module it may be converted to es6  
-The keyword 'const' is reserved  
-expected linebreaks to be 'lf' but found 'crlf'  
+#### Unexpected console statement no-console  
+In the .eslintrc file add the rule:
+```
+rules: {
+    'no-console': 'off'
+}
+```
+#### The keyword 'const' is reserved  
+
+Add to .eslintrc file:  
+
+```
+"parserOptions": {
+    "ecmaVersion": 6
+}
+```
+Or the following which produces the same effect:  
+```
+"env": {
+    "es6":true
+}
+```
+#### Expected linebreaks to be 'lf' but found 'crlf'  
 
 

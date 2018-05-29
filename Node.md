@@ -32,6 +32,10 @@ Install esling locally with google configuration:
 ```
 npm install --save-dev eslint eslint-config-google
 ```  
+Create a configuration file with:
+```
+eslint --init
+```  
 
 ### Issues
 

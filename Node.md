@@ -14,7 +14,7 @@ npm install express-generator -g
 ```
 Display command options with:
 ```
-$ npm install express-generator -g
+npm install express-generator -g
 ```
 Create the application skeleton with:
 ```

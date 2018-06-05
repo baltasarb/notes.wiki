@@ -1,3 +1,7 @@
+[](#Commands)  
+* List all available instances: `gcloud compute instances list` 
+* Configure `gcloud` to use the project: `gcloud config set project <project-id>`  
+
 [](#configure-gcloud-access)Configure gcloud access
 ---------------------------------------------------
 
@@ -31,7 +35,12 @@
 *   Create an SSH key pair following the instructions in [Creating a new SSH key](https://cloud.google.com/compute/docs/instances/adding-removing-ssh-keys)
 *   Add the **public** key to the project metada following the instructions in [Adding or removing project-wide public SSH keys](https://cloud.google.com/compute/docs/instances/adding-removing-ssh-keys)
 *   Follow the instruction in [Connecting to Instances](https://cloud.google.com/compute/docs/instances/connecting-to-instance) to connect to an instance
-
+* Creating a new SSH key  
+If you do not have an existing private SSH key file and a matching public SSH key file that you can use, generate a new SSH key. If you want to use an existing SSH key, locate the public SSH key file.  
+LINUX AND MACOS WINDOWS  
+On Linux or macOS workstations, you can generate a key with the ssh-keygen tool.
+Open a terminal on your workstation and use the ssh-keygen command to generate a new key. Specify the -C flag to add a comment with your username
+`ssh-keygen -t rsa -f ~/.ssh/[KEY_FILENAME] -C [USERNAME]`
 [](#setting-up-the-vm-requirements)Setting up the VM requirements
 -----------------------------------------------------------------
 

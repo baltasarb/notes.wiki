@@ -61,7 +61,7 @@ Or the following which produces the same effect:
     "es6":true
 }
 ```
-#### Expected linebreaks to be 'lf' but found 'crlf'  
+#### Expected linebreaks to be 'LF' but found 'CRLF'  
 
 If the following rule is present and the current os is windows:
 ```

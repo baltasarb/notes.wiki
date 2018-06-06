@@ -62,4 +62,9 @@ Open a terminal on your workstation and use the ssh-keygen command to generate a
 -------------------------------------------------------------------
 
 *   Run `sudo java -jar gcp-0.0.1-SNAPSHOT.jar --server.port=80`
-*   Access `http://<instance IP>/hello` in the browser
+*   Access `http://<instance IP>/hello` in the browser  
+
+# My Steps  
+
+*  Create a project
+*  Add a vm instance for an api (cheapest one on europe london, centos7, allow http/https on firewall)

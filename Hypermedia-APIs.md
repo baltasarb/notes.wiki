@@ -1,5 +1,3 @@
-# Hypermedia
-
 * [General advantages and disadvantages of hypermedia](#general-advantages-and-disadvantages-of-hypermedia)
 * [HAL](#hal)
 * [HAL-FORMS](#hal-forms)

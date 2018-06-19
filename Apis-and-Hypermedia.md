@@ -129,6 +129,9 @@ Describes the available state transition details including the HTTP method, mess
 <b>Description</b> : Siren is a hypermedia specification for representing entities. As HTML is used for visually representing documents on a Web site, Siren is a specification for presenting entities via a Web API. Siren offers structures to communicate information about entities, actions for executing state transitions, and links for client navigation.   
 <b>Properties</b> : [ entity , `class` , `properties` , property , property key , property value , `entities` , sub-entities , `class` , `rel` , `href` , `type` , `title` , `actions` , action , `name` , `class` , `method` , `href` , `title` , `type` , `fields` , `name` , `class` , `type` , `value` , `title` , `links` , link , `class` , `rel` , `href` , `type` , `title` ]  
 <b>Mandatory properties</b> :  
+  * `rel` in each entity and link
+  * `href` in each action and link. If a sub-entity is not embedded then `href` is mandatory in it too.  
+
 <b>Siren Document Example</b>:
 ```
 {
@@ -180,9 +183,18 @@ Describes the available state transition details including the HTTP method, mess
     }
   ],
   "links": [
-    { "rel": [ "self" ], "href": "http://api.x.io/orders/42" },
-    { "rel": [ "previous" ], "href": "http://api.x.io/orders/41" },
-    { "rel": [ "next" ], "href": "http://api.x.io/orders/43" }
+    { 
+        "rel": [ "self" ], //REQUIRED
+        "href": "http://api.x.io/orders/42" 
+    },
+    { 
+        "rel": [ "previous" ], //REQUIRED
+         "href": "http://api.x.io/orders/41" 
+    },
+    { 
+        "rel": [ "next" ], //REQUIRED
+         "href": "http://api.x.io/orders/43" 
+    }
   ]
 }
 ```
@@ -192,14 +204,16 @@ A collection of related sub-entities. If a sub-entity contains an href value, it
 [Back to the top](#hypermedia)
 
 ## Collection+Json  
+http://amundsen.com/media-types/collection/  
 [Back to the top](#hypermedia)
 
 ## Json LD
+https://json-ld.org/spec/latest/json-ld/#basic-concepts  
 [Back to the top](#hypermedia)
 
 ## Problem+Json  
 
-Status code no body é opcional.
+Status code is optional in the body of the response.
 ```
 HTTP/1.1 403 Forbidden
 Content-Type: application/problem+json

@@ -37,6 +37,10 @@ PATCH	    no	        no  -> nao e idempotente porque pode criar ou alterar estad
 
 <b>5. Why can’t the javascript ﬁle that deﬁnes a NPM module be used directly on a browser, via a script element? What are the transformations done by Webpack that enable this usage?</b>
 
+The browser doesn't support require(), so we use a build tool to transform the above files into a "bundled" file that the browser can execute properly.  
+
+When you bundle a project using webpack, it traverses the imports, constructing a dependency graph of the project and then generates output based on the configuration. Additionally, it's possible to define split points to create separate bundles within the project code itself.
+
 <b>6. In order to use browser-side routing (e.g. using react-router), how should the server-side routing be conﬁgured?</b>
 
 <b>7. Implement a React component that receives the following properties: an URL, a time interval, and a callback function. This component performs a periodic GET request on the provided URL, using the deﬁned time interval, and presents the last 10 response status codes (or errors) in the DOM, sorted from the most recent to the least recent. If the status code doesn’t represent success (or a response is not received), then the callback function must also be called.</b>

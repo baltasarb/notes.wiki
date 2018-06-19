@@ -1,5 +1,3 @@
-# Hypertext Transfer Protocol
-
 * [Visual Studio Code Rest Client](#visual-studio-code-rest-client)
 
 ## Visual Studio Code Rest Client

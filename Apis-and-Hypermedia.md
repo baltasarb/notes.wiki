@@ -71,8 +71,9 @@ GET /orders HTTP/1.1
 ```
 
 A resource object like this represents a resource and has two reserved properties, `_links` and `_embedded`. All properties are optional except the `href` property inside a link object like self or next. CurrentlyProcessing and shippedToday reprent the resource object's state. The links tell us the next, self and find URIs. Each of them allows the document user to transverse the application.  
-The `_embedded` property "is an object whose property names are link relation types and values are either a Resource Object or an array of Resource Objects wich may be a full, partial, or inconsistent version of the representation served from the target URI".
+The `_embedded` property "is an object whose property names are link relation types and values are either a Resource Object or an array of Resource Objects wich may be a full, partial, or inconsistent version of the representation served from the target URI".  
 
+[Back to the top](https://github.com/baltasarb/notes/wiki/Apis-and-Hypermedia)
 ## HAL-FORMS
 
 [The HAL-FORMS Media Type](https://rwcbook.github.io/HAL-forms/)  
@@ -118,7 +119,9 @@ The `_embedded` property "is an object whose property names are link relation ty
 Contains any links associated with the HAL-FORMS document.  
 `_templates`:  
 Contains a collection of template objects.
-Describes the available state transition details including the HTTP method, message content-type, and arguments for the transition. 
+Describes the available state transition details including the HTTP method, message content-type, and arguments for the transition.  
+
+[Back to the top](https://github.com/baltasarb/notes/wiki/Apis-and-Hypermedia)
 
 ## Siren  
 <b>Media type </b> :  `application/vnd.siren+json`   
@@ -185,10 +188,13 @@ Describes the available state transition details including the HTTP method, mess
 Entities  
 A collection of related sub-entities. If a sub-entity contains an href value, it should be treated as an embedded link. Clients may choose to optimistically load embedded links. If no href value exists, the sub-entity is an embedded entity representation that contains all the characteristics of a typical entity. One difference is that a sub-entity must contain a rel attribute to describe its relationship to the parent entity.
 
-[Back to the top]()
+[Back to the top](https://github.com/baltasarb/notes/wiki/Apis-and-Hypermedia)
+
 ## Collection+Json  
+[Back to the top](https://github.com/baltasarb/notes/wiki/Apis-and-Hypermedia)
 
-
+## Json LD
+[Back to the top](https://github.com/baltasarb/notes/wiki/Apis-and-Hypermedia)
 
 ## Problem+Json  
 

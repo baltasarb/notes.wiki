@@ -1,4 +1,4 @@
-# HTTP
+# Hypertext Transfer Protocol
 
 * [Visual Studio Code Rest Client](#visual-studio-code-rest-client)
 

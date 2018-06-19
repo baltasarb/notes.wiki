@@ -1,5 +1,3 @@
-# Exercises
-
 * [Web Application Development](#web-application-development)
 
 # Web Application Development  

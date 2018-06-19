@@ -19,7 +19,7 @@
 * Mantains business logic in one place.
 
 ### Disadvantages
-* Hypermedia is built in a way that requires more requests to get the data. On a poor connection that migh be problematic. It be considered an advantage aswell if you know exaclty what you are looking for, requiring you to get only the data you need and no more than that.  
+* Hypermedia is built in a way that requires more requests to get the data. On a poor connection that migh be problematic. It can be considered an advantage aswell if you know exaclty what you are looking for, requiring you to get only the data you need and no more than that.  
 
 ## HAL  
 

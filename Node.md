@@ -1,5 +1,3 @@
-# Node
-
 * [Express](#express)
 * [Eslint](#eslint)
 

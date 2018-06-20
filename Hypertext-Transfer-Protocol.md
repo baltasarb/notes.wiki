@@ -122,7 +122,8 @@ be fulfilled.
 * 5xx: Server Error - The server failed to fulfill an apparently
 valid request.
 
-<b>Complete list of status codes</b> : 
+<b>Complete list of status codes</b> :  
+
 |Code|Reason|
 |-----|-----|
 |"100"|Continue|

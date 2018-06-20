@@ -5,15 +5,16 @@
 
 <b>1. When designing an HTTP based interface, what are the advantages on using idempotent methods versus non idempotent methods?</b>
 
-|Method	  |Idempotent	|Safe  |
+| Method | Idempotent | Safe |
+|--|--|--|
+|OPTIONS|yes|yes|
+|GET|yes|yes|  
+|HEAD|yes|yes|
+|PUT|yes|no|
+|POST|no|no|
+|DELETE|yes|no|
+|PATCH|no|no| 
 
-OPTIONS	    yes	        yes  
-GET	        yes	        yes  
-HEAD	    yes	        yes  
-PUT	        yes	        no  
-POST	    no	        no  
-DELETE   	yes	        no  
-PATCH	    no	        no  -> nao e idempotente porque pode criar ou alterar estado de vários recursos. 
 
 * `Put`  
 
@@ -31,20 +32,42 @@ PATCH	    no	        no  -> nao e idempotente porque pode criar ou alterar estad
 
 <b>2. When using a media type speciﬁcally designed for error representations, such as problem+json, can the server always respond with a 200 status code, since the error information is contained in the representation?</b>
 
-<b>3. Describe two advantages of hypermedia usage on HTTP APIs.</b>
+It can but it definetly should not. Error codes in a response allow for fast interpretation of a response and follow the standard. Although an error code or code information can be attached to body of the message this would require the user to always check the body to determine if the response was actually successfull or not. And even then mistakes could be made since a successful response could be similar to a problem+json one. Of course one could always use content-type to check the type of the answer instead of the code but once again, that is not the standar and would require proper documentation specifying such implementation otherwise most api users would no easily pick of on this implementation detail.  
+
+<b>3. Describe two advantages of hypermedia usage on HTTP APIs.</b>  
+* Hypermedia is flexible. It allows resource representation modification or even extensibility without - if used correctly by the client - breaking backwards compatibility.
+* High api discoverability. Most of the api information resides in it self. The fact that hypermedia resources link to another resources and can describe actions, embedded resource and more permits api transversing in a dynamic fashion.
 
 <b>4. What does does the Collection+JSON media type deﬁne that isn’t available in the Siren media type?</b>
+Query templates.
 
 <b>5. Why can’t the javascript ﬁle that deﬁnes a NPM module be used directly on a browser, via a script element? What are the transformations done by Webpack that enable this usage?</b>
 
-The browser doesn't support require(), so we use a build tool to transform the above files into a "bundled" file that the browser can execute properly.  
-
-When you bundle a project using webpack, it traverses the imports, constructing a dependency graph of the project and then generates output based on the configuration. Additionally, it's possible to define split points to create separate bundles within the project code itself.
+The problem with modules and the browser resides in the fact that the browser doesn't know how to interpret `require()` and as such cannot build a dependency graph or list of the application. Webpack does exactly that, it builds a dependency graph of all the application modules and bundles them up in one or more browser friendly bundle files. These files can be javascript code, css or whatever the code built needs to run effectively.
 
 <b>6. In order to use browser-side routing (e.g. using react-router), how should the server-side routing be conﬁgured?</b>
 
 <b>7. Implement a React component that receives the following properties: an URL, a time interval, and a callback function. This component performs a periodic GET request on the provided URL, using the deﬁned time interval, and presents the last 10 response status codes (or errors) in the DOM, sorted from the most recent to the least recent. If the status code doesn’t represent success (or a response is not received), then the callback function must also be called.</b>
 
-<b>8. In the OpendID Connect speciﬁcation, what is the speciﬁed way for the Authorization Server (AS) to authenticate the user?</b>
+<b>Solution</b> : []()
 
-<b>9. When using the MITREId Connect server, describe in detail the mechanim used by the Resource Server (RS) to obtain the information associated to an access token, including the structure of this information.</b>
+<b>8. In the OpendID Connect speciﬁcation, what is the speciﬁed way for the Authorization Server (AS) to authenticate the user?</b>  
+
+<b>Resources</b> : [Authorization Server Authenticates User](http://openid.net/specs/openid-connect-core-1_0.html#Authenticates)  
+
+If the request is valid, the Authorization Server attempts to Authenticate the End-User or determines whether the End-User is Authenticated, depending upon the request parameter values used. 
+
+The methods used by the Authorization Server to Authenticate the End-User (e.g. username and password, session cookies, etc.) are beyond the scope of this specification.
+
+The Authorization Server MUST attempt to Authenticate the End-User in the following cases:  
+
+* The End-User is not already Authenticated.
+* The Authentication Request contains the prompt parameter with the value login. In this case, the Authorization Server MUST reauthenticate the End-User even if the End-User is already authenticated.
+
+The Authorization Server MUST NOT interact with the End-User in the following case:  
+
+* The Authentication Request contains the prompt parameter with the value none. In this case, the Authorization Server MUST return an error if an End-User is not already Authenticated or could not be silently Authenticated.
+
+<b>9. When using the MITREId Connect server, describe in detail the mechanim used by the Resource Server (RS) to obtain the information associated to an access token, including the structure of this information.</b>  
+
+<b>Resources</b> : [MitreId Github](https://github.com/mitreid-connect/OpenID-Connect-Java-Spring-Server/wiki)

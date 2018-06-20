@@ -71,3 +71,55 @@ The Authorization Server MUST NOT interact with the End-User in the following ca
 <b>9. When using the MITREId Connect server, describe in detail the mechanim used by the Resource Server (RS) to obtain the information associated to an access token, including the structure of this information.</b>  
 
 <b>Resources</b> : [MitreId Github](https://github.com/mitreid-connect/OpenID-Connect-Java-Spring-Server/wiki)
+
+<b>10. In an HTTP request message, what are the diﬀerences between the target URI and the method?</b>  
+
+<b>11. In the HTTP protocol, what are the diﬀerences between the POST and PUT methods? Describe in which circumstances should each one be used.</b>  
+
+<b>12. In the HTTP protocol, if a response has a non-2xx status code, is the client still allowed to extract any information from the response body?</b>
+
+It depends on the code that is used. Some codes, like 200 (Ok) :  
+
+Aside from responses to CONNECT, a 200 response always has a payload, though an origin server MAY generate a payload body of zero length.  
+
+If no payload is desired, an origin server ought to send 204 (No Content) instead. 205 (Reset Content) and 201 (Created) are also no payload responses.
+
+
+
+<b>13. What is the purpose and structure of the Link HTTP header? In which circumstances should it be used?</b>  
+The Link: header in HTTP allows the server to point an interested client to another resource containing metadata about the requested resource. It allows for the metadata to be given without actually touching the resource in question, even if it is a movie or a photograph. Typical uses of the linked metadata file may be to express:
+
+* A map of different language, content-type and version-specific URIs.
+* Licensing, such as Creative Commons.
+* Information about how to edit the file.
+* Policy information about appropriate use and/or distribution of the data.
+
+<b>14. Describe the semantics and usefulness of the self link relation. Present one usage example.</b>  
+The value "self" signifies that the URI in the value of the href attribute identifies a resource equivalent to the containing element. One usage might be, if one requests the product orders of a product management api on the target uri http://productmanagementapi.com/orders
+```
+"self" : {
+    "href" : "http://productmanagementapi.com/orders"
+}
+```
+
+
+
+<b>15. Implement the javascript function statusForAll(urls) that receives an array of URLs and performs a GET request on each one. It returns a promise that: 
+* is fulﬁlled with an array of status codes, if all requests produced a response with a non-error status code;  
+* is rejected when any request fails to produce a response, or the response has an error status code.  
+
+<b>16. Present the javascript code produced by the following JSX expression.</b>  
+```
+<List a="b" c="5" e={a+b}> 
+    <Item>aaaa</Item> 
+    <Item>
+        bbb
+        <span>ccc</span>
+        ddd
+    </Item> 
+</List>  
+```
+
+<b>17. Consider an application using the HAL media type to represent two resource types: student groups and students. The group representation contains links to each of the group’s students, using the member relation. The student name is represented in the name ﬁeld. Implement a React component that receives the URL for a group and presents the names of all it’s student members. This component should present a spinner image while loading the information.</b>  
+
+<b>18. Consider a Single Page Application using the OpenID Connect (OIDC) protocol and the oidc-client library. What should the application’s server return on a GET request to the conﬁgured redirect uri?</b>

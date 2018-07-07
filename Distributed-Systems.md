@@ -1,17 +1,6 @@
-* [Time, Sinchronization and Coordination](#time-,-sinchronization-and-coordination)
-* SingleCall vs Scingleton  
+* SingleCall vs Singleton  
 * Marshal by value vs Marshal by reference
 
-# Time, Sinchronization and Coordination
-
-## Network Time Protocol
-
-Modos de sincronização do NTP
-• Multicast - Usado em LANs de alta velocidade. Periodicamente, um ou mais
-servers enviam mensagens com um valor de relógio para os outros servidores
-que acertam o seu relógio.  
-• Procedure-call - Usado em LANs vizinhas. Similar ao algoritmo de Cristian.  
-• Modo simétrico (symmetric mode) - os servidores, organizados em pares, trocam mensagens. Cada mensagem transporta os tempos da mensagem anterior e o tempo da mensagem enviada (na figura m´ transporta ti-3, ti-2 e ti-1).  
 
 ## SingleCall vs Singleton
 

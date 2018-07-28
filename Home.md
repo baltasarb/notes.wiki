@@ -12,7 +12,7 @@ Disclaimer: information might not be 100% accurate. These are only my personal n
     * [Singleton and Singlecall](https://github.com/baltasarb/notes/wiki/Distributed-Systems#singlecall-and-singleton)
     * [Marshal by reference and Marshal by value](https://github.com/baltasarb/notes/wiki/Distributed-Systems#marshal-by-ref-and-marshal-by-value)
     * [Exercises](https://github.com/baltasarb/notes/wiki/Distributed-Systems#exercises)
-* [Configurations]()   
+* [Spring MVC](https://github.com/baltasarb/notes/wiki/Spring-MVC)   
 * [Google Cloud]() 
 * [Javascript]()
 * [Node]()

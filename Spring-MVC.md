@@ -1,9 +1,9 @@
-# Configurations
+# Table of Contents
 
 * [Cors : Java Spring and Javascript React](#cors-:-java-spring-and-javascript-react)
 * [Java Spring: Logging](#spring-logging)  
-* Spring json converter 
-## Cors : Java Spring and Javascript React
+
+## Cors
 https://spring.io/blog/2015/06/08/cors-support-in-spring-framework
 
 ```java
@@ -32,7 +32,7 @@ public void addCorsMappings(CorsRegistry registry) {
 }
 ```
 
-## Spring Logging
+## Logging
 
 http://www.baeldung.com/spring-http-logging
 

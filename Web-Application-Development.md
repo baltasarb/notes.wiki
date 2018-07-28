@@ -10,10 +10,7 @@
 * Responses
 * Methods
 * Headers
-* [Idempotency and Safety](#idempotency-and-safety)
 * [Visual Studio Code Rest Client](#visual-studio-code-rest-client)
-
-<b>Resources</b> : [RFC](https://tools.ietf.org/html/rfc7231#page-6)
 
 ## Requests
 <b>Resources</b> : [Tutorials Point](https://www.tutorialspoint.com/http/http_requests.htm)
@@ -26,72 +23,34 @@ Empty Line
 Body
 ```
 `Method` defines the type of request to be performed on the resource indetified by the URI specified by the path. It can be one of the following :  
-* Get
-* Post
-* Put
-* Delete
-* Options
-* Head
 
-`Path` is the URI, it identifies the resource on which the request should be applied. 
+* [Get](#get)
+* [Post](#post)
+* [Put](#put)
+* [Delete](#delete)
+* [Options](#options)
+* [Head](#head)
+
+`Path` is the URI, it identifies the resource on which the request should be applied.  
 `Headers` can be zero or more.  
-The `Empty Line` signals the end of the headers.  
+`Empty Line` signals the end of the headers.  
 `Body` is optional.
 
 [Back to the top](#table-of-contents)
 
 ## Methods  
 
-* Get
+* [Idempotency and Safety](#idempotency-and-safety)
+* [Get](#get)
 * [Post](#post)
-* Delete
+* [Delete](#delete)
 * [Put](#put)
-
-
-## Post
-
-<b>Descritpion</b> :  
-The HTTP POST method sends data to the server. The type of the body of the request is indicated by the Content-Type header.
-The POST method is used to create data on the server.
-
-<b>Differences between PUT and POST</b> :  
-
-* Intent difference:  
-The target resource in a POST request is intended to handle the enclosed representation according to the resource's own semantics, whereas the enclosed representation in a PUT request is defined as replacing the state of the target resource.
-* Indempotency :  
-Calling PUT once or several times successively has the same effect (that is no side effect), where successive identical POST may have additional effects, like passing an order several times.
-
-
-
-
-### Delete
-
-`Idempotency` :  
-
-Although delete is considered `idempotent` there is one caveat. The data deleted will be always removed from the server, but in subsequent calls, the response might be a 404 (Not Found) instead of a 200 (OK) or 204 (No Content) since the resource will no longer be present in the server.
-
-### Put
-
-<b>Response Codes</b> : 
-* 200 (OK), 204 (No Content) - If the target resource does have a current representation and that representation is successfully modified in accordance with the state of the enclosed representation.  
-* 201 (Created) - If the target resource does not have a current representation and the PUT successfully creates one.
-* 409 (Conflict) - When a PUT representation is inconsistent with the target resource, the origin server SHOULD either make them consistent, by transforming the representation or changing the resource configuration, or respond with an appropriate error message containing sufficient information to explain why the representation is unsuitable.
-* 415 (Unsupported Media Type) - Specific to constraints on Content-Type values.
-
-When a PUT
-   representation is inconsistent with the target resource, the origin
-   server SHOULD either make them consistent, by transforming the
-   representation or changing the resource configuration, or respond
-   with an appropriate error message containing sufficient information
-   to explain why the representation is unsuitable.  The 409 (Conflict)
-   or 415 (Unsupported Media Type) status codes are suggested, with the
-   latter being specific to constraints on Content-Type values.
 
 ### Idempotency and Safety
 
-`Idempotency` :
+`Idempotency` is the capacity of a request to be made multiple times while having the same result on the resource. For instance, a get request will return the same response if it is made 1 or 1000 times. On the other side a post will create new resources each time it is made, therefore it is not idempotent. 
 
-`Safety` : 
+`Safety` relates to the resource's ability to remain unchanged after the request is made. A get will (should not in any case) change the resource it requests. A post will create a new resource, changing it's state, therefore it is considered not safe.
 
 | Method | Idempotent | Safe |
 |--|--|--|
@@ -101,15 +60,56 @@ When a PUT
 |PUT|yes|no|
 |POST|no|no|
 |DELETE|yes|no|
-|PATCH|no|no| 
+|PATCH|no|no| //TODO: refactor , not technically a method
 
+### Get
+<b>Description</b> :  
+<b>Idempotency</b> :  
+<b>Safety</b> :  
+<b>Response Codes</b> :  
 
+### Post
 
-* `Put`  
+<b>Description</b> :  
+The HTTP POST method sends data to the server. The type of the body of the request is indicated by the Content-Type header.
+The POST method is used to create data on the server.
+<b>Idempotency</b> :  
+<b>Safety</b> :  
+<b>Response Codes</b> : 
 
-* `Patch`  
-  The difference between the PUT and PATCH requests is reflected in the way the server processes the enclosed entity to modify the resource identified by the Request-URI. In a PUT request, the enclosed entity is considered to be a modified version of the resource stored on the origin server, and the client is requesting that the stored version be replaced. With PATCH, however, the enclosed entity contains a set of instructions describing how a resource currently residing on the origin server should be modified to produce a new version. The PATCH method affects the resource identified by the Request-URI, and it also MAY have side effects on other resources; i.e., new resources may be created, or existing ones modified, by the application of a PATCH.  
-  Essencialmente um patch diz que instruções devem ser feitas para alterar um determinado recurso, essas instruções podem afectar outros recursos ou criar novos. Desta forma é não idempotente e não safe.
+<b>Differences between PUT and POST</b> :  
+
+* Intent difference:  
+The target resource in a POST request is intended to handle the enclosed representation according to the resource's own semantics, whereas the enclosed representation in a PUT request is defined as replacing the state of the target resource.
+* Indempotency :  
+Calling PUT once or several times successively has the same effect (that is no side effect), where successive identical POST may have additional effects, like passing an order several times.
+
+### Delete
+<b>Description</b> :  
+<b>Idempotency</b> :  
+<b>Safety</b> :   
+<b>Response Codes</b> : 
+
+`Idempotency` :  
+
+Although delete is considered `idempotent` there is one caveat. The data deleted will be always removed from the server, but in subsequent calls, the response might be a 404 (Not Found) instead of a 200 (OK) or 204 (No Content) since the resource will no longer be present in the server.
+
+### Put
+<b>Description</b> :  
+<b>Idempotency</b> :  
+<b>Safety</b> :  
+<b>Response Codes</b> : 
+* 200 (OK), 204 (No Content) - If the target resource does have a current representation and that representation is successfully modified in accordance with the state of the enclosed representation.  
+* 201 (Created) - If the target resource does not have a current representation and the PUT successfully creates one.
+* 409 (Conflict) - When a PUT representation is inconsistent with the target resource, the origin server SHOULD either make them consistent, by transforming the representation or changing the resource configuration, or respond with an appropriate error message containing sufficient information to explain why the representation is unsuitable.
+* 415 (Unsupported Media Type) - Specific to constraints on Content-Type values.
+
+When a PUT representation is inconsistent with the target resource, the origin server SHOULD either make them consistent, by transforming the
+representation or changing the resource configuration, or respond with an appropriate error message containing sufficient information to explain why the representation is unsuitable.  
+The 409 (Conflict) or 415 (Unsupported Media Type) status codes are suggested, with the latter being specific to constraints on Content-Type values. 
+The difference between the PUT and PATCH requests is reflected in the way the server processes the enclosed entity to modify the resource identified by the Request-URI. In a PUT request, the enclosed entity is considered to be a modified version of the resource stored on the origin server, and the client is requesting that the stored version be replaced. With PATCH, however, the enclosed entity contains a set of instructions describing how a resource currently residing on the origin server should be modified to produce a new version. The PATCH method affects the resource identified by the Request-URI, and it also MAY have side effects on other resources; i.e., new resources may be created, or existing ones modified, by the application of a PATCH.  
+Essencialmente um patch diz que instruções devem ser feitas para alterar um determinado recurso, essas instruções podem afectar outros recursos ou criar novos. Desta forma é não idempotente e não safe.
+
 
 [Back to the top](#table-of-contents)
 
@@ -126,7 +126,7 @@ indicating the end of the header fields
 
 Optionally a message-body
 ```
-`Status-codes`:
+<b>Status codes</b>:
 
 * 1xx: Informational - Request received, continuing process.
 
@@ -193,7 +193,7 @@ valid request.
 * [Link](#link)
 
 ## Link
-The Link: header in HTTP allows the server to point an interested client to another resource containing metadata about the requested resource.It allows for the metadata to be given without actually touching the resource in question, even if it is a movie or a photograph. Typical uses of the linked metadata file may be to express:
+The `Link` header in HTTP allows the server to point an interested client to another resource containing metadata about the requested resource. It allows for the metadata to be given without actually touching the resource in question, even if it is a movie or a photograph. Typical uses of the linked metadata file may be to express:
 
 * A map of different language, content-type and version-specific URIs.
 * Licensing, such as Creative Commons.
@@ -211,6 +211,9 @@ The Link: header in HTTP allows the server to point an interested client to anot
 * [Collection+JSON](#collection-+-json)
 * [Problem+JSON](#problem-+-json)
 
+## What is hypermedia?
+TODO
+
 ## Advantages and disadvantages of hypermedia
 
 ### Advantages  
@@ -223,7 +226,8 @@ The Link: header in HTTP allows the server to point an interested client to anot
 
 ### Disadvantages
 * Hypermedia is built in a way that requires more requests to get the data. On a poor connection that migh be problematic. It can be considered an advantage aswell if you know exaclty what you are looking for, requiring you to get only the data you need and no more than that. 
-????????
+
+TODO
 
 [Back to the top](#table-of-contents)
 
@@ -586,46 +590,48 @@ Content-Language: en
 
 <b>1. When designing an HTTP based interface, what are the advantages on using idempotent methods versus non idempotent methods?</b>
 
-* `Idempotency`: Métodos idempotentes podem ser repetidos que o resultado do pedido é o mesmo:  
-  * `get` retorna sempre o mesmo  
-  * `put` altera sempre o mesmo por isso o resultado não muda  
-* `Non Idempotency`: Pedidos que utilizam métodos não idempotentes têm resultados diferentes ao serem repetidos:    
-  * `post` ao ser repetido cria um recurso diferente da segunda vez que for feito por exemplo.
+Idempotent methods can be repeated while producing the same result. For instance: 
+  * Get always returns the same.
+  * Put updates the same resource which remains unaltered after several requests are made.  
 
-* `Safe`: Métodos `safe` não alteram estado de um recurso, equanto que não safe alteram.
+Non idempotent methods have different results when they are done repeatedly:
+  * Post creates a different resource each time is is made.  
+
+With this being said, the advantages of using idempotent methods are that these do not change the state of a resource, and therefore, should multiple requests be made, they will always produce the same result. 
 
 <b>2. When using a media type speciﬁcally designed for error representations, such as problem+json, can the server always respond with a 200 status code, since the error information is contained in the representation?</b>
 
-It can but it definetly should not. Error codes in a response allow for fast interpretation of a response and follow the standard. Although an error code or code information can be attached to body of the message this would require the user to always check the body to determine if the response was actually successfull or not. And even then mistakes could be made since a successful response could be similar to a problem+json one. Of course one could always use content-type to check the type of the answer instead of the code but once again, that is not the standar and would require proper documentation specifying such implementation otherwise most api users would no easily pick of on this implementation detail.  
+It can but it definetly should not. Error codes in a response allow for fast interpretation of a response and follow the standard. Although an error code or code information can be attached to body of the message this would require the user to always check the body to determine if the response was actually successfull or not. And even then mistakes could be made since a successful response could be similar to a problem+json one. Of course one could always use content-type to check the type of the answer instead of the code but once again, that is not the standard and would require proper documentation specifying such implementation otherwise most api users would not easily see this implementation detail.  
 
 <b>3. Describe two advantages of hypermedia usage on HTTP APIs.</b>  
-* Hypermedia is flexible. It allows resource representation modification or even extensibility without - if used correctly by the client - breaking backwards compatibility.
-* High api discoverability. Most of the api information resides in it self. The fact that hypermedia resources link to another resources and can describe actions, embedded resource and more permits api transversing in a dynamic fashion.
+Hypermedia is flexible. It allows resource representation modification or even extensibility without - if used correctly by the client - breaking backwards compatibility.
+
+High api discoverability. Most of the api information resides in it self. The fact that hypermedia resources link to another resources and can describe actions, embedded resources and more permits api transversing in a dynamic fashion.
 
 <b>4. Why can’t the javascript ﬁle that deﬁnes a NPM module be used directly on a browser, via a script element? What are the transformations done by Webpack that enable this usage?</b>
 
-The problem with modules and the browser resides in the fact that the browser doesn't know how to interpret `require()` and as such cannot build a dependency graph or list of the application. Webpack does exactly that, it builds a dependency graph of all the application modules and bundles them up in one or more browser friendly bundle files. These files can be javascript code, css or whatever the code built needs to run effectively.
+The problem with modules and the browser resides in the fact that the browser doesn't know how to interpret imports (require for instance) and as such it cannot build a dependency graph or list of the application. Webpack does exactly that, it builds a dependency graph of all the application modules and bundles them up in one or more browser friendly bundle files. These files can be javascript code, css or whatever the code built needs to run effectively.
 
 <b>5. Implement a React component that receives the following properties: an URL, a time interval, and a callback function. This component performs a periodic GET request on the provided URL, using the deﬁned time interval, and presents the last 10 response status codes (or errors) in the DOM, sorted from the most recent to the least recent. If the status code doesn’t represent success (or a response is not received), then the callback function must also be called.</b>
 
-`Solution` : []()
+The solution can be found [here]().
 
 <b>6. In an HTTP request message, what are the diﬀerences between the target URI and the method?</b>  
 
+TODO
+
 <b>7. In the HTTP protocol, what are the diﬀerences between the POST and PUT methods? Describe in which circumstances should each one be used.</b>  
+
+TODO
 
 <b>8. In the HTTP protocol, if a response has a non-2xx status code, is the client still allowed to extract any information from the response body?</b>
 
-It depends on the code that is used. Some codes, like 200 (Ok) :  
-
-Aside from responses to CONNECT, a 200 response always has a payload, though an origin server MAY generate a payload body of zero length.  
-
-If no payload is desired, an origin server ought to send 204 (No Content) instead. 205 (Reset Content) and 201 (Created) are also no payload responses.
-
-
+It depends on the code that is used. Some codes, like 200 (Ok) always have a payload, even if an origin server generates the payload body with zero length.
+If no payload is desired then a 204 No-Content should be sent. Other responses with no payload could be 205 Reset Content and 201 Created.
 
 <b>9. What is the purpose and structure of the Link HTTP header? In which circumstances should it be used?</b>  
-The Link: header in HTTP allows the server to point an interested client to another resource containing metadata about the requested resource. It allows for the metadata to be given without actually touching the resource in question, even if it is a movie or a photograph. Typical uses of the linked metadata file may be to express:
+
+The Link header in HTTP allows the server to point an interested client to another resource containing metadata about the requested resource. It allows for the metadata to be given without actually touching the resource in question. Typical uses of the linked metadata file may be to express:
 
 * A map of different language, content-type and version-specific URIs.
 * Licensing, such as Creative Commons.
@@ -633,18 +639,19 @@ The Link: header in HTTP allows the server to point an interested client to anot
 * Policy information about appropriate use and/or distribution of the data.
 
 <b>10. Describe the semantics and usefulness of the self link relation. Present one usage example.</b>  
-The value "self" signifies that the URI in the value of the href attribute identifies a resource equivalent to the containing element. One usage might be, if one requests the product orders of a product management api on the target uri http://productmanagementapi.com/orders
+
+The value "self" signifies that the URI in the value of the href attribute identifies a resource equivalent to the containing element. One usage might be, if one requests the product orders of a product management api on the target uri `http://productmanagementapi.com/orders` then the seld link will be: 
 ```
 "self" : {
     "href" : "http://productmanagementapi.com/orders"
 }
 ```
-
-
+A client might want to redo a request to the same resource for example to update a view.
 
 <b>11. Implement the javascript function statusForAll(urls) that receives an array of URLs and performs a GET request on each one. It returns a promise that: 
+
 * is fulﬁlled with an array of status codes, if all requests produced a response with a non-error status code;  
 
 * is rejected when any request fails to produce a response, or the response has an error status code. </b>
  
-`Solution` : []()
+The solution can be found [here]().

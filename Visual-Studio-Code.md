@@ -1,3 +1,5 @@
+# Table of Contents
+
 * [Rest Client](#rest-client)
 
 # Rest Client

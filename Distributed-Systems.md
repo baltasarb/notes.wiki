@@ -1,53 +1,71 @@
-* SingleCall and Singleton  
-* Marshal by value and Marshal by reference
+# Table of Contents
+
+* [SingleCall and Singleton](#singlecall-and-singleton)  
+* [Marshal by value and Marshal by reference](#marshal-by-value-and-marshal-by-reference)
 * [Exercises](#exercises)
 
-## SingleCall and Singleton
+# SingleCall and Singleton
 
-The difference between SingleCall and Singleton is that, for SingleCall , every incoming request will get a new instance of the defined type created to handle that call. Each instance will have its own memory space and instance variables, but they can still share static and global variables, external resources, files, network connections, etc. If the SingleCall class is coded to access any shared memory state in a thread-unsafe manner, then you will have issues.
+`SingleCall`  
+Every incoming request will get a new instance of the defined type created to handle that call. Each instance will have its own memory space and instance variables, but they can still share static and global variables, external resources, files, network connections, etc.
 
-A Singleton, on the other hand, only gets one instance created for all incoming requests, so by definition, every instance variable in use within that singleton is, in fact, shared among all incoming requests.
+`Singleton`   
+One instance is created for all incoming requests, so by definition, every instance variable in use within that singleton is, in fact, shared among all incoming requests and clients.
+
+# Marshal by value and Marshal by reference
+
+`Marshal by value`  
+
+`Marshal by reference`  
+
 
 # Exercises  
 
 
-<b>1) Numa aplicação distribuída, baseada no modelo cliente/servidor, quais as vantagens e desvantagens de usar como intermediário entre cliente e servidor um middleware de espaço partilhado (tuple space).</b>
+<b>1) In a distributed application based on a client/server model, what are the advantages and disadvatages of using as intermediary between a client and a server a middleware of shared space (tuple space).</b>
 
-Vantagens:  
-* Não é necessário os clientes e servidores estarem activos em simultâneo. 
-* Balanceamento de carga e tolerância a falhas implícito, pois é possível adicionar servidores de forma transparente para os clientes.
-* Desenho de aplicações mais simples com persistência, acesso concorrente e transaccional garantidos pelo Space.
+Advantages: 
+* It is not required that both the client and the server are active simultaneously.
+* Load balancing and failure tolerance since it is possible to add and remove servers in a way that the client will not even notice.
+* Application design is easier since concurrent access and transactions will be guaranteed by the tuple space.
 
-Desvantagens:  
-* Overhead devido à indirecção (acessos ao Space) da comunicação entre clientes e servidores.
-* Overhead devido à indirecção (acessos ao Space) da comunicação entre clientes e servidores.
-* Bottleneck no acesso ao Space.
-* Dificuldade de manter consistência entre múltiplos Spaces, ou mesmo ter a noção de Tuple Space distribuído.  
- 
-<b>2) Considere que tem as classes apresentadas e que pretende usá-las num servidor em .NET Remoting. Que alterações tinha de efetuar e qual o modo de ativação (SingleCall ou Singleton) que usaria na configuração do servidor?.  (Note que não precisa de implementar os métodos) </b>
- 
+Disadvantages:  
+* Overhead due to indirection in the communication between clients and servers.
+* Bottleneck can be created accessing the space.
+* Difficult to maintain the consistency between multiple spaces or even having the notion of distributed tuple space.
+
+<b>2) Considering the following classes and that you pretend to use them in a .Net Remoting server, what changes should be made and which activation mode (Singleton or Singlecall) should be used on the server configuration? (Method implementation is not required)</b>
+
  ```
 public class Server  {    
-     void insert(Book bk)            { // insere um novo Book numa BD }    
-     Book getBook(string isbn)       { // Pesquisa um Book numa BD } 
+     void insert(Book book)       { // inserts a new Book in the DB }    
+     Book getBook(string key)     { // searches a Book in the DB } 
 } 
  
-public class Book {    public string titulo;    public string isbn; } 
- ``` 
-Inicialmente pode haver uma separação de implementação e interface exposta, IServer com os métodos expostos e Server com as implementações e estado.
-A classe Server deve extender MarshalByRefObject (o estado tem que ser partilhado entre clientes logo o valor apenas não ajuda), implementar IServer e ter algum estado onde guardar os livros recebidos em insert.
-Se o modo de activação fosse SingleCall então o servidor não materia estado entre chamadas a métodos, o que não permitiria por exemplo a inserção de um livro e imediatamente depois obtenção do mesmo. SingleCall criaria uma nova instância entre chamadas. Singleton é a activação a usar, que permite a vários clientes usar a informação do servidor. A classe Book deve ser [serializable].  
+public class Book { public string title;    public string key; } 
+ ```  
+Initially a separation can be made of the implementation and exposed interface as such: IServer with the exposed methods and Server with the implementations and state if necessary.  
+The Server class should extend MarshalByRefObject, server state needs to be shared between clients and as such marshal by value would not serve our needs. This class should also be the one responsible for keeping the state (each added and removed book) and implement IServer.  
+If the activation were to be Singlecall the server would not be able to keep state between method calls (a new instance is created in each method call), which would not allow for instance, the insertions of a book and a request of the same book afterwards. This leaves us with Singleton which allows  which allows for several clients to use the same server state.  
+The Book class should also be serializable.
 
+<b>3) Justify the advantage, in .NET Remoting, of invoking assynchronously multiple operations with an high execution time, in a server implemented with a remote object in Singlecall activation mode.</b>
 
-<b>3) Justifique a vantagem, em .NET Remoting, de uma aplicação cliente invocar assincronamente múltiplas operações com elevado tempo de execução, num servidor implementado com um objeto remoto em modo SingleCall? </b>
+Singlecall prevents the system from blocking due to waiting time as each of the calls to the method will generate a new instance. If it were to be Singleton the clients would be sharing the same instance and therefore waiting for eachother.
 
-Em modo Singleton podia bloquear o servidor para outros clientes quanto que em SingleCall há uma instância para cada uma das chamadas assíncronas.
+<b>4) In .Net Remoting, if a method call of a server receives as a parameter an object that is a MarshalByRefObject what measures should be made in the channel configuration on the server side?</b>
+
+The serialization level is by default low, and as such it cannot serialize automatically every object, only primitive known types. This should be changed to full on the type filter level configuration.
  
-<b>4) Em .NET Remoting, se na chamada de um método, de um servidor, tiver um parâmetro que é um objeto MarshalByRefObject, quais os cuidados a ter na configuração do canal do lado do servidor? </b>
+<b>5) Consider a distributed system constituted by 4 processes (p0, p1, p2, p3), that uses multicast communication and a mechanism based on vector clocks that guarantees causal order of messages.  
+The local clocks states are:  
 
-Neste caso é necessário mudar de low (nível de deserialização automática predefinido) a para full.
- 
-<b>5) Considere um sistema distribuído, constituído por 4 processos (p0,p1,p2,p3), que utiliza comunicação por multicast fiável e um mecanismo baseado em relógios vetoriais que garante ordenação causal de mensagens.  O estado dos relógios locais é: p0=[7,2,5,1] ; p1=[7,2,4,1] ; p2=[6,2,5,1]  ; p3=[7,2,5,2]. Considerando que p0 vai enviar uma mensagem multicast, apresente qual o vetor de relógios que será enviado na mensagem e justifique o que acontece na receção dessa mensagem em p1, p2 e p3.  </b>
+* p0 = [7,2,5,1]
+* p1 = [7,2,4,1]
+* p2 = [6,2,5,1]
+* p3 = [7,2,5,2]  
+
+Knowing that p0 is about to send a multicast message, what is the vector of clocks that will be sent and justify what happens upon message reception on p1, p2 and p3.</b>
 
 The conditions that guarantee causal ordering are: 
 
@@ -66,7 +84,7 @@ The ordered vectors are:
 |5 |4 |5 |5 |  
 |1 |1 |1 |2 |
 
-Because P0 is the sender process its coordenate is incremented to 8. The new table is then:  
+Because P0 is the sender process its coordenate is incremented to 8. The sent vector is p0 = [8,2,5,1] and the table changes to:  
 
 |P0|P1|P2|P3|
 |--|--|--|--|
@@ -75,17 +93,23 @@ Because P0 is the sender process its coordenate is incremented to 8. The new tab
 |5 |4 |5 |5 |  
 |1 |1 |1 |2 |
 
-P1 : Message on hold, because `4 > 5` and that breaks rule 2.  
-P2 : Message on hold because `6 + 1 < 8`, breaks rule 1.  
+The remaining vectors change in the following way:  
+
+P1 : Message on hold, because 4 > 5 and that breaks rule 2.  
+P2 : Message on hold because 6 + 1 < 8, breaks rule 1.  
 P3 : Is ok.  
  
-<b>6) Indique a consequência de definir um serviço WCF, como se indica de seguida, no caso de existirem muitos clientes do serviço a acederem em concorrência ao mesmo.</b>  
+<b>6) What is the consequence of defining a WCF service as follows, knowing that multiple clients will be accessing it concurrently.</b>  
 ```
 [ServiceBehavior (InstanceContextMode=InstanceContextMode.Single, ConcurrencyMode = ConcurrencyMode.Single)]           
 public class SomeService : ISomeContract { …. }
 ```      
 
-Nesta definição há dois aspectos a considerar, o `InstanceContextMode` e o `ConcurrencyMode`.
-* `Instance Context Mode` : visto que se encontra definido como single, apenas há uma instância partilhada por todos os clientes do servidor. Todos eles têm um proxy para esta instância. Se fosse per call o problema não seria tão grave, pois cada cliente podia fazer as chamadas que quisesse sem ter de esperar por outros. 
-* `Concurrency Mode` : no caso de ser multiple o modo de concorrência poderia haver vários clientes a aceder ao serviço que não haveria problema. Juntamente com o problema da instância ter um contexto single o facto de concurrência ser single obriga a que cada cliente que tente aceder ao serviço teria que esperar pela sua vez (bloqueante) no caso de outro cliente estar a usá-lo. 
+There are two aspects to consider in the code's configuration, InstanceContextMode and ConcurrecyMode. 
+
+
+* Instance Context Mode  
+because single was the chosen configuration, only one instance will be shared amongst every client (Singleton).
+* Concurrency Mode  
+The problem is created by the context when used with the single concurrency mode. This means that only one client at a time might access the shared instance and as such, multiple clients will always be waiting for the one who is using the instance at a certain time. To solve this a simple change to ConcurrencyMode.Multiple would suffice, allowing for multiple conccurrent accesses to the shared instance.
 

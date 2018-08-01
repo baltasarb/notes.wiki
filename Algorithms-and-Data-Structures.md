@@ -8,7 +8,8 @@
 
 ## List Manipulation
 
-<b>1) Implement the static method:  
+### <b>1)  
+Implement the static method:  
 
 ```java
 public static <E> Node<E> reverseKFromKElements(Node<E> list, int k)
@@ -17,5 +18,5 @@ That receives a simply linked list named list (non circular, without sentinel) a
 Assume that each object of type Node<E> has two fields: a value and a reference called next.
 For instance:  
 
-With the list  {1,2,3,4,5,6,7,8} and k = 3 the method should transform it to {3,2,1,6,4,8,7}
+With the list  {1,2,3,4,5,6,7,8} and k = 3 the method should transform it to {3,2,1,6,4,8,7}.
 </b>

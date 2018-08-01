@@ -18,9 +18,7 @@ One instance is created for all incoming requests, so by definition, every insta
 
 `Marshal by reference`  
 
-
 # Exercises  
-
 
 <b>1) In a distributed application based on a client/server model, what are the advantages and disadvatages of using as intermediary between a client and a server a middleware of shared space (tuple space).</b>
 

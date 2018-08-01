@@ -20,3 +20,5 @@ For instance:
 
 With the list  {1,2,3,4,5,6,7,8} and k = 3 the method should transform it to {3,2,1,6,4,8,7}.
 </b>
+
+[Solution](https://github.com/baltasarb/notes/tree/master/algorithms-and-data-structures/algorithms-and-data-structures-java)

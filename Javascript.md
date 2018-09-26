@@ -1,3 +1,9 @@
+## Table of Contents
+* Functions  
+    * Contructor functions
+    * Function contructors
+    * 
+
 # Promises
 
 ## Promise.All()

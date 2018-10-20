@@ -22,9 +22,9 @@ public class KeyedExchanger<T> {
 * <b>return an empty `Optional`, if the waiting time is exceeded.</b>
 * <b>throwing a `ThreadInterruptedException` when the wait is interrupted.</b>
 
-[Solution](https://github.com/baltasarb/notes/tree/master/concurrent-programming/jvm/src/main/java/synchronizationWithMonitors/keyedExchanger)
-[Exhanger Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/ExchangerTests.java)
-[KeyedExchanger Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/KeyedExchangerTests.java)
+[Solution](https://github.com/baltasarb/notes/tree/master/concurrent-programming/jvm/src/main/java/synchronizationWithMonitors/keyedExchanger)  
+[Exhanger Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/ExchangerTests.java)  
+[KeyedExchanger Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/KeyedExchangerTests.java)  
 
 
 <b>2. Implement in either C# or Java the class EventBus with the follinw public interface:</b>  
@@ -44,8 +44,8 @@ The publication of an event consists in an object being sent, called message, to
 
 <b>The method `PublishEvent`, which never blocks the calling thread, sends the specified message to the bus so that it is processed by every `handler` registered until that moment, whether they are or not processing another message. In case there are more than `maxPending` messages peing processed by the same `handler` the `PublishEvent` method should discard that event for that specific `handler`. `SubscribeEvent` should throw a `ThreadInterruptedException` in case the calling thread is interrupted while waiting or during the `handler` execution. After calling the method `Shutdown`, calls to `PublishEvent` should throw `InvalidOperationException` and all calls to `SubscriberEvent` should return after processing of all published messages. The `Shutdown` method should block the calling thread until the shutdown process is completed, that is, the processing of all messages given to the bus in finalized.</b>
 
-[Solution](https://github.com/baltasarb/notes/tree/master/concurrent-programming/jvm/src/main/java/synchronizationWithMonitors/eventBus)
-[Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/EventBusTests.java)
+[Solution](https://github.com/baltasarb/notes/tree/master/concurrent-programming/jvm/src/main/java/synchronizationWithMonitors/eventBus)  
+[Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/EventBusTests.java)  
 
 <b>3. Implement in either C# or Java, using implicit or explicit monitors, the synchronizer message queue that haves the folling public interface in Java:</b>
 
@@ -79,8 +79,8 @@ The `isSent` method returns:</b>
 
 <b>The implementation of this synchronizer should optimize the number of thread commutations that occur under different circumstances.</b>
 
-[Solution](https://github.com/baltasarb/notes/tree/master/concurrent-programming/jvm/src/main/java/synchronizationWithMonitors/messageQueue)
-[Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/MessageQueueTests.java)
+[Solution](https://github.com/baltasarb/notes/tree/master/concurrent-programming/jvm/src/main/java/synchronizationWithMonitors/messageQueue)  
+[Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/MessageQueueTests.java)  
 
 <b>4. Implement in either C# or Java, using implicit or explicit monitors, the synchronizer  simple thread pool               executor that executes the commands that it receives in one of the threads it creates and manages for that effect. The public interface for the synchronizer is the following:</b>
 
@@ -114,8 +114,8 @@ The management, by the synchronizer, of the worker threads must adhere the follo
 
 <b>The implementation of this synchronizer should optimize the number of thread commutations that occur under different circumstances.</b>
 
-[Solution](https://github.com/baltasarb/notes/tree/master/concurrent-programming/jvm/src/main/java/synchronizationWithMonitors/simpleThreadPoolExecutor)
-[Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/SimpleThreadPoolExecutorTests.java)
+[Solution](https://github.com/baltasarb/notes/tree/master/concurrent-programming/jvm/src/main/java/synchronizationWithMonitors/simpleThreadPoolExecutor)  
+[Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/SimpleThreadPoolExecutorTests.java)  
 
 </div>  
 

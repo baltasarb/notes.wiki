@@ -15,9 +15,7 @@ public class KeyedExchanger<T> {
 ```
 <div align="justify">
 
-<b>The synchronizer supports information exchange between pairs of threads identified by a key. The threads that use this synchronizer manifest their availability to begin an exchange by calling the method `exchange`, specifying the pair identificator `key`, the object they they wish to give to the partner thread `myData` and optionally the maximum time they are willing to wait for the exchange to succeed `timeout`.
-
-</div>  
+<b>The synchronizer supports information exchange between pairs of threads identified by a key. The threads that use this synchronizer manifest their availability to begin an exchange by calling the method `exchange`, specifying the pair identificator `key`, the object they they wish to give to the partner thread `myData` and optionally the maximum time they are willing to wait for the exchange to succeed `timeout`.</b>
 
 The method `exchange` terminates: </b>      
 * <b>returning an `Optional` with a value, when a successfull exchange with another thread occurrs, being the object offered returned in the value of the `Optional`.</b>
@@ -119,5 +117,6 @@ The management, by the synchronizer, of the worker threads must adhere the follo
 [Solution](https://github.com/baltasarb/notes/tree/master/concurrent-programming/jvm/src/main/java/synchronizationWithMonitors/simpleThreadPoolExecutor)
 [Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/SimpleThreadPoolExecutorTests.java)
 
+</div>  
 
 ## Synchronization without monitors (lock free)

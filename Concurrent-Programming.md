@@ -24,7 +24,7 @@ The method `exchange` terminates:
 [KeyedExchanger Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/KeyedExchangerTests.java)
 
 
-<b>2. Implement in either C# or Java the class EventBus with the follinw public interface:  
+<b>2. Implement in either C# or Java the class EventBus with the follinw public interface:</b>  
 
 ```csharp
 public class EventBus {   
@@ -34,7 +34,7 @@ public class EventBus {
     public void Shutdown(); 
 } 
 ```
-This class provides a mecanism so that system events (e.g., user registered sucessfully, database connection failed) are published to every subscriber interested in that type of event. For instance, the system can have a component subscribed in the event of a successfull registration of a user to send him a welcome email.  
+<b>This class provides a mecanism so that system events (e.g., user registered sucessfully, database connection failed) are published to every subscriber interested in that type of event. For instance, the system can have a component subscribed in the event of a successfull registration of a user to send him a welcome email.  
 The publication of an event consists in an object being sent, called message, to every subscriber registered to that type of object.   
 
 The method `SubscriberEvent` registers a `handler` to be executed when a message of type `T` is published, being the `handler` executed by the thread that made the respective handler registration with the `SubscribeEvent` method. Calling this method blocks execution, returning only after a `shutdown` or a thread interruption.

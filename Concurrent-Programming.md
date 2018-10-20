@@ -13,7 +13,11 @@ public class KeyedExchanger<T> {
     public Optional<T> exchange(int ky, T mydata, int timeout) throws InterruptedException; 
 } 
 ```
-<p align="justify" markdown="1"><b>The synchronizer supports information exchange between pairs of threads identified by a key. The threads that use this synchronizer manifest their availability to begin an exchange by calling the method `exchange`, specifying the pair identificator `key`, the object they they wish to give to the partner thread `myData` and optionally the maximum time they are willing to wait for the exchange to succeed `timeout`.</p>  
+<p align="justify" markdown="1">
+
+<b>The synchronizer supports information exchange between pairs of threads identified by a key. The threads that use this synchronizer manifest their availability to begin an exchange by calling the method `exchange`, specifying the pair identificator `key`, the object they they wish to give to the partner thread `myData` and optionally the maximum time they are willing to wait for the exchange to succeed `timeout`.
+
+</p>  
 
 The method `exchange` terminates: </b>      
 * <b>returning an `Optional` with a value, when a successfull exchange with another thread occurrs, being the object offered returned in the value of the `Optional`.</b>

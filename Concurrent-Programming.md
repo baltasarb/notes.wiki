@@ -6,14 +6,14 @@
 
 ## Synchronization with monitors
 
-<b>1. Implement in either C# or Java, using implicit or explicit monitors, the synchronizer keyed exchanger, that haves the following public interface:
+<b>1. Implement in either C# or Java, using implicit or explicit monitors, the synchronizer keyed exchanger, that haves the following public interface:</b>
 
 ```java
 public class KeyedExchanger<T> {   
     public Optional<T> exchange(int ky, T mydata, int timeout) throws InterruptedException; 
 } 
 ```
-The synchronizer supports information exchange between pairs of threads identified by a key. The threads that use this synchronizer manifest their availability to begin an exchange by calling the method `exchange`, specifying the pair identificator `key`, the object they they wish to give to the partner thread `myData` and optionally the maximum time they are willing to wait for the exchange to succeed `timeout`.  
+<b>The synchronizer supports information exchange between pairs of threads identified by a key. The threads that use this synchronizer manifest their availability to begin an exchange by calling the method `exchange`, specifying the pair identificator `key`, the object they they wish to give to the partner thread `myData` and optionally the maximum time they are willing to wait for the exchange to succeed `timeout`.  
 The method `exchange` terminates:     
 * returning an `Optional` with a value, when a successfull exchange with another thread occurrs, being the object offered returned in the value of the `Optional`.
 * return an empty `Optional`, if the waiting time is exceeded.
@@ -44,7 +44,7 @@ The method `PublishEvent`, which never blocks the calling thread, sends the spec
 [Solution](https://github.com/baltasarb/notes/tree/master/concurrent-programming/jvm/src/main/java/synchronizationWithMonitors/eventBus)
 [Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/EventBusTests.java)
 
-<b>3. Implement in either C# or Java, using implicit or explicit monitors, the synchronizer message queue that haves the folling public interface in Java:
+<b>3. Implement in either C# or Java, using implicit or explicit monitors, the synchronizer message queue that haves the folling public interface in Java:</b>
 
 ```java
 public class MessageQueue<T> {   
@@ -57,7 +57,7 @@ public interface SendStatus {
 } 
 ```
 
-This synchronizer allows communication between producer threads and consumer threads.  
+<b>This synchronizer allows communication between producer threads and consumer threads.  
 The operation `send` delivers a message to the queue `sentMsg`, and terminates imediatly, returning an object that implements the interface `SendStatus`. This object allows for the synchronization with the delivery of the respective message to another thread.  
 The `isSent` method returns:  
 * `true` if the message was delivered to another thread.
@@ -79,7 +79,7 @@ The implementation of this synchronizer should optimize the number of thread com
 [Solution](https://github.com/baltasarb/notes/tree/master/concurrent-programming/jvm/src/main/java/synchronizationWithMonitors/messageQueue)
 [Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/MessageQueueTests.java)
 
-<b>4. Implement in either C# or Java, using implicit or explicit monitors, the synchronizer  simple thread pool               executor that executes the commands that it receives in one of the threads it creates and manages for that effect. The public interface for the synchronizer is the following:
+<b>4. Implement in either C# or Java, using implicit or explicit monitors, the synchronizer  simple thread pool               executor that executes the commands that it receives in one of the threads it creates and manages for that effect. The public interface for the synchronizer is the following:</b>
 
 ```csharp  
 public class SimpleThreadPoolExecutor {   
@@ -90,7 +90,7 @@ public class SimpleThreadPoolExecutor {
 } 
 ```
 
-The maximum number of worker threads `maxPoolSize` and the maximum time that a thread may be inactive before terminating `keepAliveTime` are passed as arguments to the constructor of the class `SimpleThreadPoolExecutor`.
+<b>The maximum number of worker threads `maxPoolSize` and the maximum time that a thread may be inactive before terminating `keepAliveTime` are passed as arguments to the constructor of the class `SimpleThreadPoolExecutor`.
 The management, by the synchronizer, of the worker threads must adhere the following criteria:
 * if the number of worker threads is inferior to the specified maximum, it is created a new worker thread upon work submition, as long as there is no worker thread available to handle the work.
 * the worker threads must terminate after `keepTimeAlive` milliseconds are passed without receiving any `command`.

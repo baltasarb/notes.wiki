@@ -14,7 +14,7 @@ Disclaimer: information might not be 100% accurate. These are only my personal n
     * [Exercises](https://github.com/baltasarb/notes/wiki/Distributed-Systems#exercises)
 * [Concurrent Programming](https://github.com/baltasarb/notes/wiki/Concurrent-Programming)
     * [Exercises](https://github.com/baltasarb/notes/wiki/ConcurrentProgramming#exercises)
-        * [Synchronization with implicit and explicit monitors](https://github.com/baltasarb/notes/wiki/Concurrent-Programming#synchronization-with-explicit-and-implicit-monitors)
+        * [Synchronization with implicit and explicit monitors](https://github.com/baltasarb/notes/wiki/Concurrent-Programming#synchronization-with-implicit-and-explicit-monitors)
         * [Synchronization without locks](https://github.com/baltasarb/notes/wiki/Concurrent-Programming#synchronization-without-locks)
 * [Spring MVC](https://github.com/baltasarb/notes/wiki/Spring-MVC)   
 * [Javascript]()

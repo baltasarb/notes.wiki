@@ -20,8 +20,9 @@ public class SimpleSemaphore{
 
 ```
 <b>The constructor receives the initial available slots `initialUnits` as an argument.
-The method `acquire` should  acquire exactly one unit from the semaphore if the number of units is greater than zero. If it cannot acquire it should wait for availability to do so.
-The method `release` should make one unit available to the semaphore allowing for another successfull call of the `acquire` method. This method is non-blocking.</b>
+The method `acquire` should  acquire exactly one unit from the semaphore if the number of units is greater than zero. If it cannot acquire it should wait for availability to do so.</b>  
+
+<b>The method `release` should make one unit available to the semaphore allowing for another successfull call of the `acquire` method. This method is non-blocking.</b>
 
 [Solution](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/main/java/synchronizationWithMonitors/SimpleSemaphore.java)  
 
@@ -152,8 +153,9 @@ public class SimpleSemaphore{
 
 ```
 <b>The constructor receives the initial available slots `initialUnits` as an argument.
-The method `acquire` should  acquire exactly one unit from the semaphore if the number of units is greater than zero. If it cannot acquire it should wait for availability to do so.
-The method `release` should make one unit available to the semaphore allowing for another successfull call of the `acquire` method. This method is non-blocking.</b>
+The method `acquire` should  acquire exactly one unit from the semaphore if the number of units is greater than zero. If it cannot acquire it should wait for availability to do so.</b>  
+
+<b>The method `release` should make one unit available to the semaphore allowing for another successfull call of the `acquire` method. This method is non-blocking.</b>
 
 [Solution](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/main/java/synchronizationWithoutLocks/SimpleSemaphore.java)  
 

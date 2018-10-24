@@ -1,19 +1,40 @@
+<div align="justify">
+
 # Table of Contents
 
 * [Exercises](#exercises)
-    * [Synchronization with monitors](#synchronization-with-monitors)
-    * [Synchronization without monitors (lock free)](#synchronization-without-monitors-\(lock-free\))
+    * [Synchronization with implicit and explicit monitors](#synchronization-with-implicit-and-explicit-monitors)
+    * [Synchronization without locks](#synchronization-without-locks)
 
-## Synchronization with monitors
 
-<b>1. Implement in either C# or Java, using implicit or explicit monitors, the synchronizer keyed exchanger, that haves the following public interface:</b>
+## Synchronization with implicit and explicit monitors
+
+<b>1. Implement the Semaphore, SimpleSemaphore using implicit or explicit monitors, with the following public interface:</b>
+
+```java
+public class SimpleSemaphore{
+    public SimpleSemaphore(int initialUnits);
+    public void acquire();
+    public void release();
+}
+
+```
+<b>The constructor receives the initial available slots `initialUnits` as an argument.
+The method `acquire` should  acquire exactly one unit from the semaphore if the number of units is greater than zero. If it cannot acquire it should wait for availability to do so.
+The method `release` should make one unit available to the semaphore allowing for another successfull call of the `acquire` method. This method is non-blocking.</b>
+
+[Solution](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/main/java/synchronizationWithMonitors/SimpleSemaphore.java)  
+
+[Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitors/SimpleSemaphoreTests.java)
+
+
+<b>2. Implement in either C# or Java, using implicit or explicit monitors, the synchronizer keyed exchanger, that haves the following public interface:</b>
 
 ```java
 public class KeyedExchanger<T> {   
     public Optional<T> exchange(int ky, T mydata, int timeout) throws InterruptedException; 
 } 
 ```
-<div align="justify">
 
 <b>The synchronizer supports information exchange between pairs of threads identified by a key. The threads that use this synchronizer manifest their availability to begin an exchange by calling the method `exchange`, specifying the pair identificator `key`, the object they they wish to give to the partner thread `myData` and optionally the maximum time they are willing to wait for the exchange to succeed `timeout`.</b>
 
@@ -27,7 +48,7 @@ public class KeyedExchanger<T> {
 [KeyedExchanger Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/KeyedExchangerTests.java)  
 
 
-<b>2. Implement in either C# or Java the class EventBus with the follinw public interface:</b>  
+<b>3. Implement in either C# or Java the class EventBus with the follinw public interface:</b>  
 
 ```csharp
 public class EventBus {   
@@ -47,7 +68,7 @@ The publication of an event consists in an object being sent, called message, to
 [Solution](https://github.com/baltasarb/notes/tree/master/concurrent-programming/jvm/src/main/java/synchronizationWithMonitors/eventBus)  
 [Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/EventBusTests.java)  
 
-<b>3. Implement in either C# or Java, using implicit or explicit monitors, the synchronizer message queue that haves the folling public interface in Java:</b>
+<b>4. Implement in either C# or Java, using implicit or explicit monitors, the synchronizer message queue that haves the folling public interface in Java:</b>
 
 ```java
 public class MessageQueue<T> {   
@@ -82,7 +103,7 @@ The `isSent` method returns:</b>
 [Solution](https://github.com/baltasarb/notes/tree/master/concurrent-programming/jvm/src/main/java/synchronizationWithMonitors/messageQueue)  
 [Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/MessageQueueTests.java)  
 
-<b>4. Implement in either C# or Java, using implicit or explicit monitors, the synchronizer  simple thread pool               executor that executes the commands that it receives in one of the threads it creates and manages for that effect. The public interface for the synchronizer is the following:</b>
+<b>5. Implement in either C# or Java, using implicit or explicit monitors, the synchronizer  simple thread pool               executor that executes the commands that it receives in one of the threads it creates and manages for that effect. The public interface for the synchronizer is the following:</b>
 
 ```csharp  
 public class SimpleThreadPoolExecutor {   
@@ -117,6 +138,27 @@ The management, by the synchronizer, of the worker threads must adhere the follo
 [Solution](https://github.com/baltasarb/notes/tree/master/concurrent-programming/jvm/src/main/java/synchronizationWithMonitors/simpleThreadPoolExecutor)  
 [Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/SimpleThreadPoolExecutorTests.java)  
 
-</div>  
 
-## Synchronization without monitors (lock free)
+## Synchronization without locks
+
+<b>1. Implement the Semaphore, SimpleSemaphore without the use of monitors (lock free), with the following public interface:</b>
+
+```java
+public class SimpleSemaphore{
+    public SimpleSemaphore(int initialUnits);
+    public void acquire();
+    public void release();
+}
+
+```
+<b>The constructor receives the initial available slots `initialUnits` as an argument.
+The method `acquire` should  acquire exactly one unit from the semaphore if the number of units is greater than zero. If it cannot acquire it should wait for availability to do so.
+The method `release` should make one unit available to the semaphore allowing for another successfull call of the `acquire` method. This method is non-blocking.</b>
+
+[Solution](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/main/java/synchronizationWithoutLocks/SimpleSemaphore.java)  
+
+[Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithoutLocks/SimpleSemaphoreTests.java)
+
+
+
+</div>

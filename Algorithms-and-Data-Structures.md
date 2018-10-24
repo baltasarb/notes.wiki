@@ -4,7 +4,3 @@
 
 # Exercises
 
-* [List Manipulation](#list-manipulation)
-
-## List Manipulation
-

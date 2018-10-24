@@ -24,7 +24,7 @@ The method `acquire` should  acquire exactly one unit from the semaphore if the 
 
 <b>The method `release` should make one unit available to the semaphore allowing for another successfull call of the `acquire` method. This method is non-blocking.</b>
 
-[Solution](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/main/java/synchronizationWithMonitors/SimpleSemaphore.java)  
+[Solution](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/SimpleSemaphoreTests.java)  
 
 [Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitors/SimpleSemaphoreTests.java)
 
@@ -159,7 +159,7 @@ The method `acquire` should  acquire exactly one unit from the semaphore if the 
 
 [Solution](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/main/java/synchronizationWithoutLocks/SimpleSemaphore.java)  
 
-[Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithoutLocks/SimpleSemaphoreTests.java)
+[Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithoutLocksTests/SimpleSemaphoreTests.java)
 
 
 

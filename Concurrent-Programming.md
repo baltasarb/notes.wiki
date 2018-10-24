@@ -24,9 +24,9 @@ The method `acquire` should  acquire exactly one unit from the semaphore if the 
 
 <b>The method `release` should make one unit available to the semaphore allowing for another successfull call of the `acquire` method. This method is non-blocking.</b>
 
-[Solution](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/SimpleSemaphoreTests.java)  
+[Solution](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/main/java/synchronizationWithMonitors/SimpleSemaphore.java)  
 
-[Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitors/SimpleSemaphoreTests.java)
+[Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/SimpleSemaphoreTests.java)
 
 
 <b>2. Implement in either C# or Java, using implicit or explicit monitors, the synchronizer keyed exchanger, that haves the following public interface:</b>

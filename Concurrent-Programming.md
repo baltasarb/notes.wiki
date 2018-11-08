@@ -4,7 +4,8 @@
 
 * [Exercises](#exercises)
     * [Synchronization with implicit and explicit monitors](#synchronization-with-implicit-and-explicit-monitors)
-    * [Synchronization without locks](#synchronization-without-locks)
+    * [Semi lock free synchronization](#semi-lock-free-synchronization)
+    * [Lock free synchronization](#lock-free-synchronization)
 
 
 ## Synchronization with implicit and explicit monitors
@@ -138,29 +139,9 @@ The management, by the synchronizer, of the worker threads must adhere the follo
 
 [Solution](https://github.com/baltasarb/notes/tree/master/concurrent-programming/jvm/src/main/java/synchronizationWithMonitors/simpleThreadPoolExecutor)  
 [Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithMonitorsTests/SimpleThreadPoolExecutorTests.java)  
+## Semi Lock Free Synchronization
 
-
-## Synchronization without locks
-
-<b>1. Implement the Semaphore, SimpleSemaphore without the use of monitors (lock free), with the following public interface:</b>
-
-```java
-public class SimpleSemaphore{
-    public SimpleSemaphore(int initialUnits);
-    public void acquire();
-    public void release();
-}
-
-```
-<b>The constructor receives the initial available slots `initialUnits` as an argument.
-The method `acquire` should  acquire exactly one unit from the semaphore if the number of units is greater than zero. If it cannot acquire it should wait for availability to do so.</b>  
-
-<b>The method `release` should make one unit available to the semaphore allowing for another successfull call of the `acquire` method. This method is non-blocking.</b>
-
-[Solution](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/main/java/synchronizationWithoutLocks/SimpleSemaphore.java)  
-
-[Tests](https://github.com/baltasarb/notes/blob/master/concurrent-programming/jvm/src/test/java/synchronizationWithoutLocksTests/SimpleSemaphoreTests.java)
-
+## Lock Free Synchronization
 
 
 </div>

@@ -1,1 +1,0 @@
-* [Create React App Skeleton](https://github.com/facebook/create-react-app)

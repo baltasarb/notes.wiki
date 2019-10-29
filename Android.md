@@ -1,11 +1,20 @@
 <div align="justify">
 
 # Table of Contents
-
+* Errors
 * [Http Requests](#http-requests) 
     * [Volley](#volley)
 * [Exercises](#exercises)
 
+## Errors
+
+### All com.android.support libraries must use the exact same version specification.
+
+Add explicitly the library with the old version but with a new version number:  
+```com.android.support:customtabs:26.1.0``` -> ```implementation 'com.android.support:customtabs:27.0.2'```  
+Take the library from the second item, and implement it with the version number from the first.
+
+### AppName is having trouble with google play services. Please try again.
 
 ## Http Requests
 

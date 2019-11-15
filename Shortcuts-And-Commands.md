@@ -62,3 +62,10 @@ Go to the command line and check the current reserved tcp ports with the command
     * Up: `Alt` + `up arrow`.
     * Down: `Alt` + `down arrow`.
 * List method parameters: `Ctrl` + `Shift` + `spacebar`.
+* Delete line: `Ctrl` + `L`.
+* Select word under cursor: `Ctrl` + `K`.
+
+## Visual Studio Code
+
+### Keyboard Shortcuts
+* Delete line: `Ctrl` + `Shift` + `K`.

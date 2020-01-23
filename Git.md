@@ -35,3 +35,9 @@ If the flag `--hard` is not used then instead of being deleted, the changes made
 * Send local changes to remote: `git push`.
 * Override remote with local changes: `git push --force`.
 * Override remote with local changes if state of remote has not been altered since last check: `git push --force-with-lease`.
+
+### Cherry pick
+* Apply the changes of a commit to another branch. From the branch to be altered (git co to that branch) use `git cherry-pick <commit-hash>` and then push to remote.
+
+### Delete Branch
+* Delete a remote branch. `git push <remote> --delete  <branch-name>`, `git push origin --delete  feature/peg-755-754` is an example.
